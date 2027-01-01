@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tender Intelligence</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="login" class="login-shell hidden">
+  <div class="login-brand"><div class="mark">TI</div><div class="brand-name">Tender Intelligence</div><h1>Make more informed<br>bid decisions.</h1><p>Secure construction tender evaluation with traceable document evidence.</p><div class="login-illustration"><div class="doc-art"><span>BUILDING WORKS</span><i></i><i></i><i></i><div class="doc-check">✓</div><i></i><i></i></div><div class="decision-art"><b>Eligibility review</b><div><span>Financial criteria</span><strong>PASS</strong></div><div><span>Technical criteria</span><strong>PASS</strong></div><div><span>Source evidence</span><strong>p. 2</strong></div></div></div><small>Construction • Procurement • Decision support</small></div>
+  <div class="login-panel"><div class="login-form"><h2 id="login-title">Sign in</h2><p class="muted">Access your company's private workspace.</p><form id="auth-form"><div id="company-field" class="hidden"><label>Company name</label><input name="company" placeholder="Your company"></div><label>Username</label><input name="username" value="demoa" required autocomplete="username"><label>Password</label><input name="password" type="password" value="Demo@1234" required autocomplete="current-password"><button class="primary wide" type="submit" id="auth-submit">Sign in</button></form><p id="auth-error" class="error"></p><button class="link" id="toggle-register">Create a private company workspace</button><div class="demo-box"><b>Review demonstration accounts</b><p>All three use password <code>Demo@1234</code>. Data is synthetic.</p><div class="demo-buttons"><button data-demo="demoa">Company A · GO</button><button data-demo="demob">Company B · NO-GO</button><button data-demo="democ">Company C · REVIEW</button></div></div></div></div>
+</div>
+<div id="shell" class="shell hidden">
+<aside><div class="brand"><div class="mark">TI</div><div><b>Tender Intelligence</b><small>Bid Decision Support</small></div></div>
+<div class="nav-section">WORKSPACE</div><nav id="nav"><button data-page="dashboard"><span>◫</span> Overview</button><button data-page="discover"><span>⌕</span> Tender discovery</button><button data-page="tenders"><span>▤</span> Tender library</button><button data-page="company"><span>▥</span> Company profile</button><button data-page="audit"><span>◷</span> Audit & review log</button></nav>
+<div class="sidebar-bottom"><div class="tenant-badge"><span class="lock">◆</span><div><b id="tenant-name"></b><small>Isolated company workspace</small></div></div><button id="logout" class="logout">↪ Sign out</button></div></aside>
+<main><header><span id="breadcrumb">Workspace / Overview</span><div class="header-right"><span id="demo-tag" class="pill neutral hidden">Synthetic demo</span><span class="avatar">TI</span><span id="username"></span></div></header><div id="content"></div></main>
+</div><div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/app.js"></script>
+</body></html>
