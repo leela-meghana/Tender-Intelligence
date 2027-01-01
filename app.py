@@ -76,7 +76,23 @@ def save_doc(db,tenant,title,data,kind,source,origin,parent):
     if not title.strip(): raise ValueError("Enter a document title.")
     digest=documents.sha(data)
     old=db.execute("SELECT id FROM docs WHERE tenant=? AND hash=? AND kind=? AND parent IS ?",(tenant,digest,kind,parent)).fetchone()
-    if old: return get_doc(db,tenant,old["id"])
+    if old:
+        existing = get_doc(db, tenant, old["id"])
+
+        if any(
+            p["method"] == "Needs OCR review"
+            for p in existing["pages"]
+        ):
+            pages = documents.pages_from_pdf(data)
+
+            db.execute(
+                "UPDATE docs SET pages=? WHERE tenant=? AND id=?",
+                (encode(pages), tenant, old["id"])
+            )
+
+            return get_doc(db, tenant, old["id"])
+
+        return existing
     pages=documents.pages_from_pdf(data); ident=uid()
     db.execute("INSERT INTO docs VALUES(?,?,?,?,?,?,?,?,?,?,?)",(ident,tenant,parent,kind,title.strip()[:220],source,digest,encode(pages),data,now(),origin))
     return get_doc(db,tenant,ident)
